@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The PEC audit by Woojin Park, Korea University. Explore how counting repeated article openings changes the measured topic gap between recommendations and reading.">
+<link rel="canonical" href="https://woojinpark-jay.github.io/pec-audit/">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The PEC audit: Reader interests and the topic concentration gap between personalized news recommendations and consumption</title>
+<link rel="stylesheet" href="project.css"><link rel="icon" href="media/brand.svg"><script defer src="project.js"></script></head>
+<body id="overview">
+<header><div class="wrap bar">
+<a class="brand" href="#overview"><svg viewBox="0 0 42 32" aria-hidden="true" fill="none" stroke-width="1.6"><path stroke="#e6e6e6" d="M1 5H41M1 10H41M1 27H41"/><path stroke="#efb641" d="M1 15C21 15 21 21 41 21M1 20C21 20 21 16 41 16"/></svg> <span>PEC Audit</span></a>
+<nav id="nav"><a href="#overview">Overview</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#example">Example</a><a href="#datasets">Other datasets</a></nav>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main>
+<div class="ink">
+<div class="wrap hero">
+<div class="title">
+
+<h1><span class="name">The PEC audit<span class="sr">: </span></span><span class="subtitle">Reader interests and the topic concentration gap between personalized news recommendations and consumption</span></h1>
+<div class="author"><img class="ku" src="media/crest.png" width="44" height="59" alt=""><div><b>Woojin Park</b><span>Korea University</span></div></div>
+<div class="lead">
+<p>Do readers open a narrower mix of topics than their personal newsroom recommends?</p>
+<p>Across Insightea, the mean gap was <b>18.27 percentage points</b> for all opening records. Counting each article once per reader per day reduced it to <b>6.99 points</b>. For <strong>75 of 237 readers</strong>, the answer changed from yes to no.</p>
+</div>
+<a class="go" href="#findings">Read the findings <span>↓</span></a>
+</div>
+<figure id="paired" data-focus="reverse" aria-label="The direction of each reader’s gap by counting rule">
+<div class="key"><b>Topic concentration gap</b><span>Direction only</span><button id="cycle" type="button" aria-label="Pause automatic highlighting" title="Pause automatic highlighting"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="stop" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="play" d="M3 1v14l11-7z"/></svg></button></div>
+<div id="threads">
+<svg viewBox="0 0 560 380" role="img" aria-labelledby="charttitle chartdesc">
+<title id="charttitle">How the direction of the gap changed for 237 readers</title>
+<desc id="chartdesc">The gap switched from positive to negative for 75 readers, stayed positive for 106, stayed negative for 55 and fell to zero for one. Each line represents one count. Vertical positions are illustrative.</desc>
+<g class="guides">
+<path class="axisline" d="M79 18V317 M485 18V317"/>
+<path class="gridline origin" d="M68 180H497"/>
+<text class="ticks" text-anchor="end" x="68" y="93">Higher</text>
+<text class="ticks" text-anchor="end" x="68" y="185">Equal</text>
+<text class="ticks" text-anchor="end" x="68" y="258">Lower</text>
+<text class="rule" text-anchor="middle" x="79" y="352">All records</text>
+<text class="rule" text-anchor="middle" x="472" y="352">Once per article</text>
+</g>
+<g id="flows"></g>
+</svg></div>
+<figcaption>
+<div class="trace" role="group" aria-label="Select readers by the direction of their gaps">
+<button data-focus="reverse" aria-pressed="true">75 reversed</button><button data-focus="positive" aria-pressed="false">106 positive</button><button data-focus="negative" aria-pressed="false">55 negative</button><button data-focus="all" aria-pressed="false">All 237</button></div>
+<p id="annotation" aria-live="polite"></p>
+<p class="plotnote">One line per reader, drawn from group totals. Heights indicate direction only.</p>
+</figcaption></figure>
+</div></div>
+<section id="findings" class="wrap">
+
+<h2>Same readers, different counts</h2>
+<div class="split"><div>
+<h3>What does the gap measure?</h3>
+<p>Draw two opening records from a reader’s day without replacement. Compare their chance of sharing a topic with that of two articles drawn from the reader’s personal newsroom. A positive gap means that two openings are more likely to share a topic than two recommendations.</p>
+<p>We compared openings across the Insightea app with the recommendations provided in each reader’s personal newsroom on <strong>717 user-days from 237 readers</strong>. Each reader opened at least two distinct articles on each eligible day. We averaged days within readers, then gave each reader equal weight.</p>
+</div>
+<div class="figure mainchart"><div class="caption"><b>Mean gap by counting rule</b><small>Percentage points</small></div>
+<div id="plot" role="group" aria-label="Counting rules"></div>
+<div class="axis"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div>
+<div class="legend"><span class="symbol"></span> Mean and simultaneous 95% interval<span class="hint">Select a rule</span></div>
+<p class="readout" id="explain" aria-live="polite"></p>
+</div></div>
+<p class="takeaway">Counting each article once narrowed the mean gap from <b>18.27 to 6.99 percentage points</b>. The paired reduction, calculated before rounding, was 11.27 points (simultaneous 95% interval 9.15–13.40).</p>
+<div class="split secondary">
+<div class="transitions">
+<table><caption>Direction of each reader’s mean gap</caption>
+<thead><tr><th rowspan="2">All records</th><th colspan="3">Once per article per day</th><th rowspan="2">Total</th></tr>
+<tr><th>+</th><th>0</th><th>−</th></tr></thead>
+<tbody><tr><th>Positive</th><td>106</td><td>1</td><td><b>75</b></td><td>182</td></tr>
+<tr><th>Negative</th><td>0</td><td>0</td><td>55</td><td>55</td></tr>
+<tr><th>Total</th><td>106</td><td>1</td><td>130</td><td>237</td></tr></tbody></table>
+<div class="fine">One reader’s gap fell to exactly zero. The mean remained positive even though 130 of 237 readers had negative gaps under the second rule.</div>
+</div>
+<div><h3>How can the answer change?</h3>
+<p>Consider a reader who opens two different articles on two different topics. The only possible pair spans both topics. If one opening generates a second record, two of the three records now share a topic.</p>
+<p>The reader still opened the same two articles. The extra record changes the weight of one topic. A return visit or two logging calls could both produce that pattern.</p></div></div>
+<details><summary>How sensitive is the result to extreme values?</summary>
+<p>For each measure, we set aside 23 values at each end of the distribution across readers (10% trimming). The mean reduction within readers remained positive at 9.62 percentage points (simultaneous 95% interval 7.38 to 11.87). The gap for distinct articles was more sensitive to extreme values. Its trimmed mean was 1.56 points (−3.23 to 6.36), with an interval that includes zero.</p>
+</details>
+</section>
+<div class="tint"><section id="method" class="wrap">
+
+<h2>Preference, exposure and consumption</h2>
+<p class="preface">The PEC audit asks three questions about the same service. Each question draws on a different set of records. An article can match a reader’s interests even if it never appeared in their newsroom.</p>
+<div class="tri"><article><h3><em>P</em> Preference</h3><p>Did readers open articles on topics they selected? Across 674 readers, the average share exceeded two benchmarks by about 14 to 15 percentage points. Profiles reflect current interests and may postdate the clicks.</p></article>
+<article><h3><em>E</em> Exposure</h3><p>Was the article on an earlier newsroom list? Among clicks with a newsroom list in the previous 24 hours, 11.54% matched an article on a prior list. The match cannot tell us which screen led to the click.</p></article>
+<article><h3><em>C</em> Consumption</h3><p>How concentrated were the topics readers opened? On each eligible day we calculate the gap under three rules. We average days within each reader before giving each reader equal weight.</p></article></div>
+
+</section></div><section id="example" class="wrap"><h2>One reader, one day</h2><div class="lab"><div>
+<p>In this example, the newsroom recommends three sports stories and one science story. A reader opens two sports stories and one science story. Vary the number of records for sports article A. The reader opens the same three articles throughout.</p>
+<label for="reps">Records for article A <output id="count"></output></label>
+<input id="reps" type="range" min="1" max="8" value="3" step="1"><div class="ends"><span>1</span><span>8</span></div>
+<p id="example-note" aria-live="polite"></p></div><div id="simulation" aria-live="polite"></div></div>
+<p class="fine">Each row compares all possible pairs drawn without replacement. The gap equals the same-topic share among openings minus the newsroom share. More records may reflect return visits or multiple logging calls.</p>
+</section>
+<section class="wrap" id="datasets">
+
+<h2>When repeat clicks are rare</h2>
+<p class="big limit">In PENS and EB-NeRD Small, the distinct articles clicked within a list were more concentrated by topic, on average, than the full list. Yet the daily gap barely changed when each article counted once. A reader can click several stories on one topic without clicking any article twice.</p>
+<div class="tabs" role="group" aria-label="External comparisons">
+<button data-set="0" aria-pressed="true">Within a list</button><button data-set="1" aria-pressed="false">Across a day</button><button data-set="2" aria-pressed="false">Multiple lists</button></div>
+<div id="outside" aria-live="polite"></div>
+<details><summary>What did we check in the IDEA dataset?</summary>
+<p>IDEA participants selected interests before receiving recommendations. For the same participants and intervals, the gap narrowed when we matched observation counts and again when we accounted for selected categories. IDEA lets us examine how the comparison benchmark matters. It does not test repeated openings.</p></details>
+<p class="disclosure">Woojin Park founded the company that operated Insightea.</p>
+</section>
+</main><footer class="wrap"><span>Woojin Park, Korea University<br>Preliminary findings. This study has not yet undergone peer review.</span><a href="#overview">Back to top ↑</a></footer>
+
+</body></html>
