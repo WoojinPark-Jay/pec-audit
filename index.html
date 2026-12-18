@@ -11,7 +11,7 @@
 <body id="overview">
 <header><div class="wrap bar">
 <a class="brand" href="#overview"><svg viewBox="0 0 42 32" aria-hidden="true" fill="none" stroke-width="1.6"><path stroke="#e6e6e6" d="M1 5H41M1 10H41M1 27H41"/><path stroke="#efb641" d="M1 15C21 15 21 21 41 21M1 20C21 20 21 16 41 16"/></svg> <span>PEC Audit</span></a>
-<nav id="nav"><a href="#overview">Overview</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#example">Example</a><a href="#datasets">Other datasets</a></nav>
+<nav id="nav"><a href="#overview">Overview</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#example">Example</a><a href="#datasets">Other datasets</a><a href="https://github.com/WoojinPark-Jay/pec-audit">GitHub</a></nav>
 <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
 <main>
@@ -23,7 +23,7 @@
 <div class="author"><img class="ku" src="media/crest.png" width="44" height="59" alt=""><div><b>Woojin Park</b><span>Korea University</span></div></div>
 <div class="lead">
 <p>Do readers open a narrower mix of topics than their personal newsroom recommends?</p>
-<p>Across Insightea, the mean gap was <b>18.27 percentage points</b> for all opening records. Counting each article once per reader per day reduced it to <b>6.99 points</b>. For <strong>75 of 237 readers</strong>, the answer changed from yes to no.</p>
+<p>On days when readers opened multiple articles in Insightea, the mean gap was <b>18.27 percentage points</b> for all opening records. Counting each article once per reader per day reduced it to <b>6.99 points</b>. For <strong>75 of 237 readers</strong>, the measured gap changed from positive to negative.</p>
 </div>
 <a class="go" href="#findings">Read the findings <span>↓</span></a>
 </div>
@@ -65,7 +65,7 @@
 <div class="legend"><span class="symbol"></span> Mean and simultaneous 95% interval<span class="hint">Select a rule</span></div>
 <p class="readout" id="explain" aria-live="polite"></p>
 </div></div>
-<p class="takeaway">Counting each article once narrowed the mean gap from <b>18.27 to 6.99 percentage points</b>. The paired reduction, calculated before rounding, was 11.27 points (simultaneous 95% interval 9.15–13.40).</p>
+<p class="takeaway">Counting all records measures how opening activity is distributed across topics. Counting each article once measures the topic mix of the distinct articles opened that day. The paired reduction in the mean gap, calculated before rounding, was <b>11.27 percentage points</b> (simultaneous 95% interval 9.15–13.40).</p>
 <div class="split secondary">
 <div class="transitions">
 <table><caption>Direction of each reader’s mean gap</caption>
@@ -109,6 +109,6 @@
 <p>IDEA participants selected interests before receiving recommendations. For the same participants and intervals, the gap narrowed when we matched observation counts and again when we accounted for selected categories. IDEA lets us examine how the comparison benchmark matters. It does not test repeated openings.</p></details>
 <p class="disclosure">Woojin Park founded the company that operated Insightea.</p>
 </section>
-</main><footer class="wrap"><span>Woojin Park, Korea University<br>Preliminary findings. This study has not yet undergone peer review.</span><a href="#overview">Back to top ↑</a></footer>
+</main><footer class="wrap"><span>Woojin Park, Korea University<br>Preliminary findings. This study has not yet undergone peer review.<br>We plan to release analysis code and aggregate statistics on Zenodo upon publication.</span><a href="#overview">Back to top ↑</a></footer>
 
 </body></html>

@@ -6,9 +6,9 @@
 
 [Project page](https://woojinpark-jay.github.io/pec-audit/) · [Interactive example](https://woojinpark-jay.github.io/pec-audit/#example) · [Other datasets](#what-changes-in-other-datasets) · [Research materials](#research-materials)
 
-## How does counting repeat openings change the topic gap?
+## How does the counting rule change the measured gap?
 
-Suppose a reader opens three stories and one of them generates three records. Counting every record gives that story three times the weight of either of the others. Counting each story once describes the mix of distinct articles the reader opened.
+Suppose a reader opens three stories. One generates three records and the others generate one each. To describe how opening activity is distributed across topics, we count all five records. To describe the topic mix of the three distinct stories, we count each story once.
 
 We compared articles opened across the Insightea app with recommendations in each reader’s personal newsroom. We applied three counting rules to the same **717 reader-days from 237 readers**, holding the recommendation lists fixed. Each reader opened at least two distinct articles on each eligible day.
 
@@ -18,7 +18,7 @@ We compared articles opened across the Insightea app with recommendations in eac
 
 The mean gap fell from **18.27 to 6.99 percentage points** when each article counted once per reader per day. The paired reduction was 11.27 points (simultaneous 95% interval 9.15–13.40). The middle row tests sensitivity to possible duplicate logging by counting compatible pairs of records within 50 milliseconds as one.
 
-**Whose gap changed sign?** For [75 of 237 readers](https://woojinpark-jay.github.io/pec-audit/#paired), the gap switched from positive to negative. When each article counted once, 130 readers had a negative gap, 106 a positive gap and one a gap of zero. The positive gaps were large enough to keep the mean above zero.
+**Whose gap changed sign?** For [75 of 237 readers](https://woojinpark-jay.github.io/pec-audit/#paired), the measured gap changed from positive to negative. When each article counted once, 130 readers had a negative gap, 106 a positive gap and one a gap of zero. The positive gaps were large enough to keep the mean above zero.
 
 ## A worked example
 
