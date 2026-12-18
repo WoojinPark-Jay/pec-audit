@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="302" viewBox="0 0 1000 302" role="img" aria-labelledby="title desc">
+  <title id="title">Mean topic concentration gap by counting rule in Insightea</title>
+  <desc id="desc">Among 237 readers on 717 reader-days, the gap in percentage points was 18.27 for all records, 9.19 with 50 millisecond pairing and 6.99 counting each article once. Lines show simultaneous 95% intervals.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #191919; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .heading { font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: bold; }
+    .sub { font-size: 17px; fill: #414141; }
+    .number { text-anchor: end; font-weight: bold; }
+    .interval { text-anchor: middle; }
+    .tick { font-size: 17px; text-anchor: middle; fill: #414141; }
+    .whisker { fill: none; stroke: #202020; stroke-width: 3; }
+    .point { fill: #202020; stroke: white; stroke-width: 1.6; }
+  </style>
+  <rect width="1000" height="302" fill="#fff"/>
+  <path d="M18 12H982M18 290H982" stroke="#161616" stroke-width="2"/>
+  <text class="heading" x="27" y="48">Topic concentration gap</text>
+  <text class="sub" x="970" y="47" text-anchor="end">Insightea · 237 readers · 717 reader-days</text>
+  <g font-weight="bold">
+    <text x="27" y="91">Counting rule</text>
+    <text x="500" y="91" text-anchor="middle">Percentage points</text>
+    <text class="number" x="792" y="91">Mean</text>
+    <text class="interval" x="895" y="91">95% interval</text>
+  </g>
+  <path d="M18 105H982" stroke="#555"/>
+  <path d="M380 106V247M460 106V247M540 106V247M620 106V247M700 106V247" stroke="#d7d7d7"/>
+  <path d="M300 105V247H700" stroke="#333" fill="none"/>
+  <g transform="translate(0 132)">
+    <text x="27" y="7">All opening records</text>
+    <path class="whisker" d="M525.28 0H659.36M525.28 -7V7M659.36 -7V7"/>
+    <circle class="point" cx="592.32" cy="0" r="8.3"/>
+    <text class="number" x="792" y="7">18.27</text>
+    <text class="interval" x="895" y="7">14.08–22.46</text>
+  </g>
+  <g transform="translate(0 177)">
+    <text x="27" y="7">50 ms pairing</text>
+    <path class="whisker" d="M372.8 0H521.28M372.8 -7V7M521.28 -7V7"/>
+    <circle class="point" cx="447.04" cy="0" r="8.3"/>
+    <text class="number" x="792" y="7">9.19</text>
+    <text class="interval" x="895" y="7">4.55–13.83</text>
+  </g>
+  <g transform="translate(0 222)">
+    <text x="27" y="7">Once per article per day</text>
+    <path class="whisker" d="M336.96 0H486.88M336.96 -7V7M486.88 -7V7"/>
+    <circle class="point" cx="411.84" cy="0" r="8.3"/>
+    <text class="number" x="792" y="7">6.99</text>
+    <text class="interval" x="895" y="7">2.31–11.68</text>
+  </g>
+  <g transform="translate(0 271)">
+    <text class="tick" x="300">0</text><text class="tick" x="380">5</text>
+    <text class="tick" x="460">10</text><text class="tick" x="540">15</text>
+    <text class="tick" x="620">20</text><text class="tick" x="700">25</text>
+    <text class="sub" x="970" text-anchor="end">Simultaneous intervals</text>
+  </g>
+</svg>
