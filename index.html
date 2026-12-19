@@ -7,11 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>The PEC audit: Reader interests and the topic concentration gap between personalized news recommendations and consumption</title>
-<link rel="stylesheet" href="project.css"><link rel="icon" href="media/brand.svg"><script defer src="project.js"></script></head>
+<link rel="stylesheet" href="project.css?v=15"><link rel="icon" href="media/brand.svg"><script defer src="project.js?v=15"></script></head>
 <body id="overview">
 <header><div class="wrap bar">
 <a class="brand" href="#overview"><svg viewBox="0 0 42 32" aria-hidden="true" fill="none" stroke-width="1.6"><path stroke="#e6e6e6" d="M1 5H41M1 10H41M1 27H41"/><path stroke="#efb641" d="M1 15C21 15 21 21 41 21M1 20C21 20 21 16 41 16"/></svg> <span>PEC Audit</span></a>
-<nav id="nav"><a href="#overview">Overview</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#example">Example</a><a href="#datasets">Other datasets</a><a href="https://github.com/WoojinPark-Jay/pec-audit">GitHub</a></nav>
+<nav id="nav"><a href="#overview">Overview</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#example">Example</a><a href="#datasets">Datasets</a><a href="https://github.com/WoojinPark-Jay/pec-audit">GitHub</a></nav>
 <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
 <main>
@@ -22,13 +22,14 @@
 <h1><span class="name">The PEC audit<span class="sr">: </span></span><span class="subtitle">Reader interests and the topic concentration gap between personalized news recommendations and consumption</span></h1>
 <div class="author"><img class="ku" src="media/crest.png" width="44" height="59" alt=""><div><b>Woojin Park</b><span>Korea University</span></div></div>
 <div class="lead">
-<p>Do readers open a narrower mix of topics than their personal newsroom recommends?</p>
-<p>On days when readers opened multiple articles in Insightea, the mean gap was <b>18.27 percentage points</b> for all opening records. Counting each article once per reader per day reduced it to <b>6.99 points</b>. For <strong>75 of 237 readers</strong>, the measured gap changed from positive to negative.</p>
+<p>What counts as one opening?</p>
+<p>A reader opens three articles. One appears in the log three times. Should that story count once or three times?</p>
+<p>In Insightea, the average topic concentration gap fell from <strong>18.27 to 6.99 percentage points</strong> when each article counted once a day. For <strong>75 of 237 readers</strong>, the gap changed sign.</p>
 </div>
-<a class="go" href="#findings">Read the findings <span>↓</span></a>
+<div class="under"><a class="go" href="#findings">See the evidence <span>↓</span></a><a class="go" href="#example">Try the example <span>↓</span></a></div>
 </div>
 <figure id="paired" data-focus="reverse" aria-label="The direction of each reader’s gap by counting rule">
-<div class="key"><b>Topic concentration gap</b><span>Direction only</span><button id="cycle" type="button" aria-label="Pause automatic highlighting" title="Pause automatic highlighting"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="stop" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="play" d="M3 1v14l11-7z"/></svg></button></div>
+<div class="key"><b>Openings vs. recommendations</b><span>By reader</span><button id="cycle" type="button" aria-label="Pause automatic highlighting" title="Pause automatic highlighting"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="stop" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="play" d="M3 1v14l11-7z"/></svg></button></div>
 <div id="threads">
 <svg viewBox="0 0 560 380" role="img" aria-labelledby="charttitle chartdesc">
 <title id="charttitle">How the direction of the gap changed for 237 readers</title>
@@ -36,9 +37,9 @@
 <g class="guides">
 <path class="axisline" d="M79 18V317 M485 18V317"/>
 <path class="gridline origin" d="M68 180H497"/>
-<text class="ticks" text-anchor="end" x="68" y="93">Higher</text>
+<text class="ticks" text-anchor="end" x="68" y="93">More</text>
 <text class="ticks" text-anchor="end" x="68" y="185">Equal</text>
-<text class="ticks" text-anchor="end" x="68" y="258">Lower</text>
+<text class="ticks" text-anchor="end" x="68" y="258">Less</text>
 <text class="rule" text-anchor="middle" x="79" y="352">All records</text>
 <text class="rule" text-anchor="middle" x="472" y="352">Once per article</text>
 </g>
@@ -48,37 +49,42 @@
 <div class="trace" role="group" aria-label="Select readers by the direction of their gaps">
 <button data-focus="reverse" aria-pressed="true">75 reversed</button><button data-focus="positive" aria-pressed="false">106 positive</button><button data-focus="negative" aria-pressed="false">55 negative</button><button data-focus="all" aria-pressed="false">All 237</button></div>
 <p id="annotation" aria-live="polite"></p>
-<p class="plotnote">One line per reader, drawn from group totals. Heights indicate direction only.</p>
+<p class="plotnote">One line per reader, drawn from group counts. Height shows direction only.</p>
 </figcaption></figure>
 </div></div>
 <section id="findings" class="wrap">
 
-<h2>Same readers, different counts</h2>
+<h2>How much did the gap change?</h2>
 <div class="split"><div>
-<h3>What does the gap measure?</h3>
-<p>Draw two opening records from a reader’s day without replacement. Compare their chance of sharing a topic with that of two articles drawn from the reader’s personal newsroom. A positive gap means that two openings are more likely to share a topic than two recommendations.</p>
-<p>We compared openings across the Insightea app with the recommendations provided in each reader’s personal newsroom on <strong>717 user-days from 237 readers</strong>. Each reader opened at least two distinct articles on each eligible day. We averaged days within readers, then gave each reader equal weight.</p>
+<h3>Two draws from the same day</h3>
+<p>Pick two opening records from the app. Then pick two articles from the same reader’s personal newsroom recommendations. How often does each pair share a topic? The gap is the first probability minus the second.</p>
+<p>We held the recommendations fixed for <strong>717 reader-days from 237 readers</strong>. Each reader opened at least two distinct articles on each eligible day. We averaged each reader’s days, then gave each reader equal weight.</p>
 </div>
 <div class="figure mainchart"><div class="caption"><b>Mean gap by counting rule</b><small>Percentage points</small></div>
 <div id="plot" role="group" aria-label="Counting rules"></div>
 <div class="axis"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div>
-<div class="legend"><span class="symbol"></span> Mean and simultaneous 95% interval<span class="hint">Select a rule</span></div>
+<div class="legend"><span class="symbol"></span> Mean and simultaneous 95% interval<span class="hint">Select a row</span></div>
 <p class="readout" id="explain" aria-live="polite"></p>
 </div></div>
-<p class="takeaway">Counting all records measures how opening activity is distributed across topics. Counting each article once measures the topic mix of the distinct articles opened that day. The paired reduction in the mean gap, calculated before rounding, was <b>11.27 percentage points</b> (simultaneous 95% interval 9.15–13.40).</p>
+<div class="takeaway"><div class="delta"><b>11.27</b> percentage points<small>Mean reduction, based on unrounded gaps<br>Simultaneous 95% interval 9.15–13.40</small></div>
+<p>The newsroom list stays fixed, so it cancels when we subtract the gaps. The change comes entirely from how we count openings. A record can reflect a return visit or another logging call during the same visit.</p></div>
 <div class="split secondary">
 <div class="transitions">
-<table><caption>Direction of each reader’s mean gap</caption>
+<table><caption>Which readers changed sides?</caption>
 <thead><tr><th rowspan="2">All records</th><th colspan="3">Once per article per day</th><th rowspan="2">Total</th></tr>
 <tr><th>+</th><th>0</th><th>−</th></tr></thead>
 <tbody><tr><th>Positive</th><td>106</td><td>1</td><td><b>75</b></td><td>182</td></tr>
 <tr><th>Negative</th><td>0</td><td>0</td><td>55</td><td>55</td></tr>
 <tr><th>Total</th><td>106</td><td>1</td><td>130</td><td>237</td></tr></tbody></table>
-<div class="fine">One reader’s gap fell to exactly zero. The mean remained positive even though 130 of 237 readers had negative gaps under the second rule.</div>
+<div class="fine">Positive (+) means openings were more concentrated than recommendations. Negative (−) means they were less concentrated.</div>
 </div>
-<div><h3>How can the answer change?</h3>
-<p>Consider a reader who opens two different articles on two different topics. The only possible pair spans both topics. If one opening generates a second record, two of the three records now share a topic.</p>
-<p>The reader still opened the same two articles. The extra record changes the weight of one topic. A return visit or two logging calls could both produce that pattern.</p></div></div>
+<div><h3>How can the mean stay positive?</h3>
+<p>When each article counted once, 130 readers had a negative gap and 106 had a positive gap. The positive gaps were large enough to keep the average above zero. One reader’s gap fell to zero.</p>
+<p>Of the 75 readers who changed sides, 51 went from more than five points above the newsroom benchmark to more than five below. Of those 51, 37 opened just two distinct articles on each eligible day.</p></div></div>
+<details><summary>Why does counting repeats change the gap?</summary>
+<p>Two records of the same article always share a topic. Those pairs accounted for 11.88 percentage points of the reduction. Repeated records also change the weights of pairs of different articles. That offset 0.61 points, leaving a net reduction of 11.27 points.</p></details>
+<details><summary>What if readers opened at least three different articles?</summary>
+<p>Two distinct articles make only one pair. Restricting the comparison to days with at least three left 152 readers and 542 reader-days. Counting each article once still reduced the mean gap, by 6.59 percentage points (simultaneous 95% interval 4.80–8.38). The gap changed from positive to negative for 34 readers. Six crossed the five-point threshold on both sides.</p></details>
 <details><summary>How sensitive is the result to extreme values?</summary>
 <p>For each measure, we set aside 23 values at each end of the distribution across readers (10% trimming). The mean reduction within readers remained positive at 9.62 percentage points (simultaneous 95% interval 7.38 to 11.87). The gap for distinct articles was more sensitive to extreme values. Its trimmed mean was 1.56 points (−3.23 to 6.36), with an interval that includes zero.</p>
 </details>
@@ -86,27 +92,36 @@
 <div class="tint"><section id="method" class="wrap">
 
 <h2>Preference, exposure and consumption</h2>
-<p class="preface">The PEC audit asks three questions about the same service. Each question draws on a different set of records. An article can match a reader’s interests even if it never appeared in their newsroom.</p>
-<div class="tri"><article><h3><em>P</em> Preference</h3><p>Did readers open articles on topics they selected? Across 674 readers, the average share exceeded two benchmarks by about 14 to 15 percentage points. Profiles reflect current interests and may postdate the clicks.</p></article>
-<article><h3><em>E</em> Exposure</h3><p>Was the article on an earlier newsroom list? Among clicks with a newsroom list in the previous 24 hours, 11.54% matched an article on a prior list. The match cannot tell us which screen led to the click.</p></article>
-<article><h3><em>C</em> Consumption</h3><p>How concentrated were the topics readers opened? On each eligible day we calculate the gap under three rules. We average days within each reader before giving each reader equal weight.</p></article></div>
-
-</section></div><section id="example" class="wrap"><h2>One reader, one day</h2><div class="lab"><div>
-<p>In this example, the newsroom recommends three sports stories and one science story. A reader opens two sports stories and one science story. Vary the number of records for sports article A. The reader opens the same three articles throughout.</p>
+<p class="preface">Imagine a reader who selects science, politics and sports, then opens two sports stories from the headlines. Both match an interest. Neither needs to have appeared in the personal newsroom. The audit asks three separate questions about those same events.</p>
+<div class="tri"><article><h3>Preference</h3><p>Do openings match stated interests?</p><p>We linked article topics to current profiles. Among 674 readers, the average match rate exceeded two benchmarks by 14 to 15 percentage points. Profiles may postdate the clicks.</p></article>
+<article><h3>Exposure</h3><p>Was the story on an earlier list?</p><p>Of 11,528 clicks with a newsroom list in the previous 24 hours, 11.54% matched an article on an earlier list. A list match alone cannot tell us which screen the reader saw.</p></article>
+<article><h3>Consumption</h3><p>How concentrated were the openings?</p><p>We compared app-wide openings with same-day newsroom lists. To isolate the counting rule, we kept the readers, days, lists and weights fixed.</p></article></div>
+</section></div><section id="example" class="wrap"><h2>Count the same day two ways</h2><div class="lab"><div>
+<p>The newsroom recommends three sports stories and one science story. A reader opens two sports stories (A and B) and one science story (C).</p>
+<p>Move the slider to change how often A appears in the log. Watch the gap cross zero while the set of articles stays fixed.</p>
 <label for="reps">Records for article A <output id="count"></output></label>
 <input id="reps" type="range" min="1" max="8" value="3" step="1"><div class="ends"><span>1</span><span>8</span></div>
 <p id="example-note" aria-live="polite"></p></div><div id="simulation" aria-live="polite"></div></div>
-<p class="fine">Each row compares all possible pairs drawn without replacement. The gap equals the same-topic share among openings minus the newsroom share. More records may reflect return visits or multiple logging calls.</p>
+<div class="pairline"><div id="pairgrid" aria-hidden="true"></div><div id="pairlegend" aria-live="polite"></div></div>
+<p class="fine">Illustrative records. Each square represents a pair of opening records. Gold pairs share an article, dark pairs share only a topic, and open squares span topics. Gaps are in percentage points (pp). Each row counts all possible pairs without replacement.</p>
 </section>
 <section class="wrap" id="datasets">
 
-<h2>When repeat clicks are rare</h2>
-<p class="big limit">In PENS and EB-NeRD Small, the distinct articles clicked within a list were more concentrated by topic, on average, than the full list. Yet the daily gap barely changed when each article counted once. A reader can click several stories on one topic without clicking any article twice.</p>
+<h2>Does the counting rule always matter?</h2>
+<p class="big limit">In PENS and EB-NeRD Small, distinct stories clicked in the same list were more concentrated by topic than the list as a whole. Yet the daily gap barely moved when we counted each story once. The distinction is simple. Two sports stories can share a topic without sharing an article ID.</p>
+<div class="comparison">
+<div><h3>How often did records refer to the same article?</h3><p>For each reader-day we calculated the share of pairs with the same article ID. We averaged days within readers, then gave each reader equal weight.</p></div>
+<div class="strips"><div class="strip topline"><span>Dataset</span><span>Same article</span><span>Gap reduction</span></div>
+<div class="strip"><b>Insightea</b><span><i></i>14.71%</span><span>11.27 pp</span></div>
+<div class="strip"><b>PENS</b><span><i></i>&lt;0.01%</span><span>0.002 pp</span></div>
+<div class="strip"><b>EB-NeRD Small</b><span><i></i>0.49%</span><span>0.364 pp</span></div></div></div>
+<p class="fine">The services record and sample clicks differently. The comparison shows why the size of the reduction need not carry over from one dataset to another.</p>
 <div class="tabs" role="group" aria-label="External comparisons">
-<button data-set="0" aria-pressed="true">Within a list</button><button data-set="1" aria-pressed="false">Across a day</button><button data-set="2" aria-pressed="false">Multiple lists</button></div>
+<button data-set="0" aria-pressed="false">Within a list</button><button data-set="1" aria-pressed="true">Across a day</button><button data-set="2" aria-pressed="false">Multiple lists</button></div>
 <div id="outside" aria-live="polite"></div>
 <details><summary>What did we check in the IDEA dataset?</summary>
-<p>IDEA participants selected interests before receiving recommendations. For the same participants and intervals, the gap narrowed when we matched observation counts and again when we accounted for selected categories. IDEA lets us examine how the comparison benchmark matters. It does not test repeated openings.</p></details>
+<p>IDEA participants chose topics before receiving recommendations. For the same 171 participants and 784 intervals, we compared topic concentration with equal observation counts and with a benchmark that accounts for selected topics. Both gaps remained positive. This comparison addresses the choice of benchmark, separate from repeated openings.</p></details>
+<div class="practice"><h3>What should a news audit report?</h3><p>Compare all records and distinct articles for the same readers and days. Report how often two records refer to the same article and how many readers’ gaps change sign. The first helps explain the change in the average. The second shows how often an individual assessment reverses.</p></div>
 <p class="disclosure">Woojin Park founded the company that operated Insightea.</p>
 </section>
 </main><footer class="wrap"><span>Woojin Park, Korea University<br>Preliminary findings. This study has not yet undergone peer review.<br>We plan to release analysis code and aggregate statistics on Zenodo upon publication.</span><a href="#overview">Back to top ↑</a></footer>
